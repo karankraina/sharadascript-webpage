@@ -1,0 +1,9 @@
+{
+  "name": "mobile-check",
+  "private": true,
+  "type": "module",
+  "description": "Phone/tablet layout checks for the static build (uses installed Chrome)",
+  "dependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}
