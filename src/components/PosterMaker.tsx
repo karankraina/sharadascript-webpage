@@ -11,7 +11,7 @@ type Mode = "text" | "name";
 
 const SAMPLES: Record<Mode, string[]> = {
   text: ["oṃ namaḥ śivāya", "śāradā", "kaśmīra", "sarasvatī", "ॐ स्वस्ति"],
-  name: ["Karan Raina", "Priya Sharma", "Rohit Kaul", "लक्ष्मी"],
+  name: ["Karan Raina", "Surbhi Tickoo", "Raksha Raina"],
 };
 
 const host = new URL(SITE.url).host;

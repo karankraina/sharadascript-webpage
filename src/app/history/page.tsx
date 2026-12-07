@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "History",
-  description: "A short history of the Sharada script: its origins, its spread across Kashmir and the north-west, its decline and its revival.",
-};
+  description: "History of the Sharada script: its origins in Brahmi, a thousand years as the script of Kashmir, the Kashmiri Pandit tradition, decline and revival.",
+  path: "/history/",
+  og: "history",
+});
 
 const timeline = [
   {

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbs, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,7 +31,12 @@ export async function generateMetadata(props: PageProps<"/lessons/[slug]">): Pro
   const { slug } = await props.params;
   const lesson = LESSON_BY_SLUG.get(slug);
   if (!lesson) return {};
-  return { title: `Lesson ${LESSONS.indexOf(lesson) + 1}: ${lesson.title}`, description: lesson.summary };
+  return pageMeta({
+    title: `Sharada lesson ${LESSONS.indexOf(lesson) + 1}: ${lesson.title}`,
+    description: `${lesson.summary} A free beginner lesson in reading the Sharada script, with a quick self-check.`,
+    path: `/lessons/${lesson.slug}/`,
+    og: `lesson-${lesson.slug}`,
+  });
 }
 
 function Card({ item, big = "text-4xl" }: { item: Item; big?: string }) {
@@ -183,6 +190,28 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
 
   return (
     <article className="space-y-6">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "LearningResource",
+            name: `Lesson ${index + 1}: ${lesson.title}`,
+            description: lesson.summary,
+            url: absoluteUrl(`/lessons/${lesson.slug}/`),
+            inLanguage: "en",
+            isAccessibleForFree: true,
+            educationalLevel: "Beginner",
+            learningResourceType: "Lesson",
+            teaches: `Sharada script: ${lesson.title.toLowerCase()}`,
+            position: index + 1,
+            isPartOf: { "@type": "Course", name: "Learn to read the Sharada script", url: absoluteUrl("/lessons/") },
+          },
+          breadcrumbs([
+            ["Lessons", "/lessons/"],
+            [lesson.title, `/lessons/${lesson.slug}/`],
+          ]),
+        ]}
+      />
       <nav className="text-sm text-muted">
         <Link href="/lessons/" className="hover:text-foreground">
           ← All lessons

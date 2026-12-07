@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { PosterMaker } from "@/components/PosterMaker";
 import { iastToSharada } from "@/lib/transliterate";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Create an image",
-  description: "Write anything in Sharada on birch bark, gold on black and other frames, and download it as an image or PDF.",
-};
+  description: "Write any text in the Sharada script on birch bark, gold on black and other frames, and download it as a PNG image or PDF. Free, in your browser.",
+  path: "/create/",
+  og: "create",
+});
 
 export default function CreatePage() {
   return (

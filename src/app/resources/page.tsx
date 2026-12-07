@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Resources",
-  description: "Sharada keyboard APK for Android, the beginner's guide PDF, the Satisar Sharada font, and the privacy promise of this site.",
-};
+  description: "Sharada keyboard for Android, a free beginner’s guide PDF, the Satisar Sharada font, and further reading on the Śāradā script.",
+  path: "/resources/",
+  og: "resources",
+});
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -120,7 +122,15 @@ export default function ResourcesPage() {
             <strong className="text-foreground">This site collects nothing.</strong> There are no
             accounts, cookies, analytics, ads or third-party scripts. Pages are plain files; quizzes
             and the transliterator run entirely in your browser, and nothing is stored, not even your
-            quiz score.
+            quiz score. The keyboard app has no internet access. Read the full{" "}
+            <Link className="underline hover:text-foreground" href="/privacy/">
+              privacy policy
+            </Link>{" "}
+            and{" "}
+            <Link className="underline hover:text-foreground" href="/terms/">
+              terms of use
+            </Link>
+            .
           </p>
         </Card>
 

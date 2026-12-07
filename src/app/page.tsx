@@ -1,6 +1,16 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { educationalOrgLd, pageMeta, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { BY_SLUG, consonants, syllable, commonVowels } from "@/lib/sharada";
+
+export const metadata = pageMeta({
+  title: "Learn Sharada (शारदा): the script of Kashmir",
+  description: SITE.description,
+  path: "/",
+  og: "home",
+  absoluteTitle: true,
+});
 
 const sections = [
   {
@@ -51,6 +61,7 @@ export default function Home() {
   const ka = BY_SLUG.get("ka")!;
   return (
     <div className="space-y-16">
+      <JsonLd data={[websiteLd(), educationalOrgLd()]} />
       <section className="space-y-6 pt-4 text-center">
         <p className="sharada text-7xl text-accent sm:text-8xl" lang="sa-Shrd">
           𑆯𑆳𑆫𑆢𑆳

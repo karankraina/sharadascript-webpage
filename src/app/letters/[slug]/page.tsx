@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,8 +31,17 @@ export async function generateMetadata(props: PageProps<"/letters/[slug]">): Pro
   const { slug } = await props.params;
   const l = BY_SLUG.get(slug);
   if (!l) return {};
-  const title = l.iast ? `${l.char} ${l.iast}` : l.name.replace("SHARADA ", "").toLowerCase();
-  return { title, description: `${l.name}: how to read and use the Sharada letter ${l.char}.` };
+  const kind = { vowel: "vowel", consonant: "letter", "vowel-sign": "vowel sign", mark: "sign", digit: "numeral", punctuation: "sign" }[l.group];
+  const title = l.iast
+    ? `Sharada ${kind} ${l.iast}${l.deva ? ` (${l.deva})` : ""}`
+    : `Sharada ${l.name.replace("SHARADA ", "").toLowerCase()}`;
+  const extra = l.kashmiriName ? ` Traditional Kashmiri name: ${l.kashmiriName}.` : "";
+  return pageMeta({
+    title,
+    description: `How to read and write ${l.iast || l.name.replace("SHARADA ", "").toLowerCase()}${l.deva ? ` (${l.deva})` : ""} in the Sharada script: ${l.char}, its sound, forms and example words.${extra}`.slice(0, 200),
+    path: `/letters/${l.slug}/`,
+    og: `letter-${l.slug}`,
+  });
 }
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
@@ -115,6 +126,12 @@ export default async function LetterPage(props: PageProps<"/letters/[slug]">) {
 
   return (
     <article className="space-y-10">
+      <JsonLd
+        data={breadcrumbs([
+          ["Letters", "/letters/"],
+          [letter.iast || letter.name.replace("SHARADA ", "").toLowerCase(), `/letters/${letter.slug}/`],
+        ])}
+      />
       <nav className="text-sm text-muted">
         <Link href="/letters/" className="hover:text-foreground">
           ← All letters

@@ -38,6 +38,8 @@ src/
   lib/pdf.ts              tiny PDF writer: one page, one JPEG (no library)
   lib/names.ts            English-spelled names -> Sharada (Hindi conventions: sh, ee, aa, long final a/i/u)
   lib/writing.ts          what can be traced on /write/, grouped like the lessons
+  lib/seo.ts              pageMeta() for every page; JSON-LD helpers
+  lib/og.ts               link-preview card titles and glyphs (rendered by scripts/mobile/og.ts)
   lib/site.ts             site name, nav, keyboard Play Store URL
   lib/__tests__/          Vitest unit tests (data completeness, transliteration, heading spellings)
   fonts/                  Satisar (next/font/local) + Geist UI font (self-hosted at build)
@@ -89,6 +91,19 @@ node scripts/mobile/trace.mjs http://localhost:4173 .screenshots/m ka   # tracin
 ```
 
 Run it at 320, 360, 768 and 1024. Screenshots land in `.screenshots/m/` (also git-ignored).
+
+### Search engines and link previews
+
+- Every page gets its title, description, canonical URL, Open Graph and Twitter tags from `pageMeta()` in `src/lib/seo.ts`. Use it on any new page.
+- **Link-preview images** (`public/og/*.png`, 1200×630, one per page) and the **icons** (`src/app/favicon.ico`, `icon.png`, `apple-icon.png`, `public/icons/*`) are rendered with Chrome, because `next/og` can't shape Sharada. They are committed, so building doesn't need Chrome. After changing a page title, a lesson or a letter, regenerate them:
+  ```bash
+  (cd scripts/mobile && npm install)   # once
+  npx -y tsx scripts/mobile/og.ts      # titles and glyphs come from src/lib/og.ts
+  ```
+- Structured data (JSON-LD): WebSite and EducationalOrganization on the home page, Course on `/lessons/`, LearningResource on each lesson, BreadcrumbList on lesson, letter and tracing pages.
+- `sitemap.xml`, `robots.txt` and `manifest.webmanifest` are generated at build time from `src/app/sitemap.ts`, `robots.ts` and `manifest.ts`.
+- **Audit** the build: `npm run build && node scripts/seo-audit.mjs`. It checks every page for one `<h1>`, unique titles and descriptions, a canonical URL matching `og:url`, an existing preview image, valid JSON-LD, image `alt` text, and the icon, manifest and robots files.
+- **After going live:** verify the domain in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (a DNS TXT record works and needs no code), then submit `https://shardascript.com/sitemap.xml`.
 
 ## Deploying
 

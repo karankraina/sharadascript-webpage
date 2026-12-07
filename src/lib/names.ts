@@ -16,7 +16,7 @@ const RULES: [string, string][] = (
     ["au", "au"], ["ou", "au"], ["aw", "au"], ["a", "a"], ["i", "i"], ["u", "u"], ["e", "e"], ["o", "o"],
     // consonants
     ["chh", "ch"], ["ksh", "kṣ"], ["sh", "ś"], ["ch", "c"], ["kh", "kh"], ["gh", "gh"], ["jh", "jh"],
-    ["th", "th"], ["dh", "dh"], ["ph", "ph"], ["bh", "bh"], ["ck", "k"], ["gy", "jñ"],
+    ["th", "th"], ["dh", "dh"], ["ph", "ph"], ["bh", "bh"], ["ck", "kk"], ["gy", "jñ"],
     ["k", "k"], ["g", "g"], ["j", "j"], ["t", "t"], ["d", "d"], ["n", "n"], ["p", "p"], ["b", "b"],
     ["m", "m"], ["y", "y"], ["r", "r"], ["l", "l"], ["v", "v"], ["w", "v"], ["s", "s"], ["h", "h"],
     ["f", "ph"], ["z", "j"], ["q", "k"], ["x", "kṣ"], ["c", "k"],
@@ -54,6 +54,24 @@ export function englishToIast(name: string): string {
     .join("");
 }
 
+/**
+ * Names whose usual spelling can't be worked out from English letters (retroflex ṭ, doubled
+ * consonants, a dropped vowel). Mostly common Kashmiri Pandit surnames. Keys are lowercase.
+ */
+export const KNOWN_NAMES: Record<string, string> = {
+  tickoo: "टिक्कू",
+  tikoo: "टिक्कू",
+  tikku: "टिक्कू",
+  bhat: "भट",
+  mattoo: "मट्टू",
+  mattu: "मट्टू",
+  pandit: "पण्डित",
+  pandita: "पण्डिता",
+  koul: "कौल",
+  handoo: "हण्डू",
+  surbhi: "सुरभि",
+};
+
 const IAST_MARKS = /[āīūṛṝḷḹṅñṭḍṇśṣṃḥ]/i;
 
 export type NameInput = "english" | "iast" | "devanagari" | "sharada";
@@ -71,9 +89,20 @@ export function nameToSharada(text: string): { sharada: string; deva: string; in
   if (input === "sharada") sharada = text;
   else if (input === "devanagari") sharada = devanagariToSharada(text);
   else {
-    sharada = iastToSharada(input === "english" ? englishToIast(text) : text);
-    // Names are written without a virama on the last letter (Karan = करन, not करन्).
-    if (input === "english") sharada = sharada.replace(new RegExp(`${String.fromCodePoint(VIRAMA)}(?=\\s|$)`, "gu"), "");
+    if (input === "iast") sharada = iastToSharada(text);
+    else {
+      const finalVirama = new RegExp(`${String.fromCodePoint(VIRAMA)}$`, "u");
+      sharada = text
+        .split(/(\s+)/)
+        .map((word) => {
+          if (/^\s*$/.test(word)) return word;
+          const known = KNOWN_NAMES[word.toLowerCase()];
+          if (known) return devanagariToSharada(known);
+          // Names are written without a virama on the last letter (Karan = करन, not करन्).
+          return iastToSharada(englishToIast(word)).replace(finalVirama, "");
+        })
+        .join("");
+    }
   }
   return { sharada, deva: sharadaToDevanagari(sharada), input };
 }

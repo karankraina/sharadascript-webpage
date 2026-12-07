@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { ConjunctBuilder, SyllableBuilder } from "@/components/SyllableBuilder";
 import { commonVowels, consonants, syllable, syllableIast } from "@/lib/sharada";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Syllables & conjuncts",
-  description: "Build Sharada syllables from consonants and vowel signs, and join consonants into conjuncts.",
-};
+  description: "Build Sharada syllables from consonants and vowel signs, and see how consonants join into conjuncts. Interactive charts for the Śāradā script.",
+  path: "/syllables/",
+  og: "syllables",
+});
 
 export default function SyllablesPage() {
   return (

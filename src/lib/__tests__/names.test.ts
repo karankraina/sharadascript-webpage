@@ -27,3 +27,8 @@ describe("names", () => {
     expect(englishToIast("ma")).toBe("ma");
   });
 });
+
+it("sample names on the name page", () => {
+  expect(nameToSharada("Surbhi Tickoo").deva).toBe("सुरभि टिक्कू");
+  expect(nameToSharada("Raksha Raina").deva).toBe("रक्षा रैना");
+});

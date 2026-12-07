@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +16,12 @@ export async function generateMetadata(props: PageProps<"/write/[slug]">): Promi
   const { slug } = await props.params;
   const item = WRITE_BY_SLUG.get(slug);
   if (!item) return {};
-  return { title: `Write ${item.sharada} ${item.iast}`, description: `Trace the Sharada ${item.iast} (${item.deva}) with your finger or a stylus.` };
+  return pageMeta({
+    title: `Write ${item.iast} (${item.deva}) in Sharada`,
+    description: `Practise writing ${item.iast} (${item.deva}) in the Sharada script: trace ${item.sharada} with your finger, a stylus or the mouse, then write it from memory.`,
+    path: `/write/${item.slug}/`,
+    og: item.letterSlug ? `letter-${item.letterSlug}` : "write",
+  });
 }
 
 export default async function WriteItemPage(props: PageProps<"/write/[slug]">) {
@@ -29,6 +36,12 @@ export default async function WriteItemPage(props: PageProps<"/write/[slug]">) {
 
   return (
     <article className="space-y-5">
+      <JsonLd
+        data={breadcrumbs([
+          ["Write", "/write/"],
+          [item.iast, `/write/${item.slug}/`],
+        ])}
+      />
       <nav className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
         <Link href="/write/" className="hover:text-foreground">
           ← All letters

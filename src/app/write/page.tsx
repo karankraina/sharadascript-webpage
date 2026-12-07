@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { WRITE_ITEMS, WRITE_SETS } from "@/lib/writing";
 import { iastToSharada } from "@/lib/transliterate";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Write",
-  description: "Practise writing Sharada letters by tracing over them with your finger, a stylus or the mouse.",
-};
+  description: "Practise writing the Sharada script by hand: trace each letter with your finger, a stylus or the mouse, then write it from memory.",
+  path: "/write/",
+  og: "write",
+});
 
 export default function WritePage() {
   return (

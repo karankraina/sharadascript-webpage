@@ -1,18 +1,44 @@
-import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { LESSONS } from "@/lib/lessons";
 import { SITE } from "@/lib/site";
 import { iastToSharada } from "@/lib/transliterate";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Lessons",
-  description: "Nine short beginner lessons in reading Sharada, from the vowels to reading a real verse.",
-};
+  description: "Learn to read the Sharada script (Śāradā) in nine free beginner lessons: vowels, consonants, vowel signs, conjuncts, numerals and a real verse.",
+  path: "/lessons/",
+  og: "lessons",
+});
 
 export default function LessonsPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: "Learn to read the Sharada script",
+          description:
+            "Nine free beginner lessons in reading Sharada (Śāradā), the historic script of Kashmir: vowels, consonants, vowel signs, special forms, conjuncts, numerals and reading practice.",
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          educationalLevel: "Beginner",
+          teaches: "Reading and writing the Sharada script",
+          author: { "@type": "Person", name: SITE.guideAuthor },
+          provider: { "@type": "Organization", name: SITE.name, url: absoluteUrl("/") },
+          offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD" },
+          hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT2H" },
+          hasPart: LESSONS.map((l, i) => ({
+            "@type": "LearningResource",
+            name: `Lesson ${i + 1}: ${l.title}`,
+            url: absoluteUrl(`/lessons/${l.slug}/`),
+          })),
+        }}
+      />
       <PageHeader title="Lessons" native={iastToSharada("pāṭha")}>
         Nine short lessons, from your first vowel to reading a real verse. Take them in order. Each
         one ends with a quick self-check, and nothing is saved. The lessons follow a hand-made

@@ -15,6 +15,14 @@ export function SiteFooter() {
             Credits &amp; downloads
           </Link>
         </p>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1 pt-1">
+          <Link href="/privacy/" className="underline hover:text-foreground">
+            Privacy policy
+          </Link>
+          <Link href="/terms/" className="underline hover:text-foreground">
+            Terms of use
+          </Link>
+        </nav>
       </div>
     </footer>
   );

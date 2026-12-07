@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { PosterMaker } from "@/components/PosterMaker";
 import { iastToSharada } from "@/lib/transliterate";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Your name in Sharada",
-  description: "Type your name and get it written in the Sharada script on a frame, as an image or PDF.",
-};
+  description: "See your name written in the Sharada script of Kashmir. Type it in English or Devanagari, pick a frame and download it as an image or PDF.",
+  path: "/create/name/",
+  og: "name",
+});
 
 export default function NamePage() {
   return (

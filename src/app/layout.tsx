@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { ogImage } from "@/lib/og";
 import { geist, satisar } from "@/fonts";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -6,11 +7,33 @@ import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: the script of Kashmir`, template: `%s · ${SITE.name}` },
   description: SITE.description,
-  metadataBase: new URL(SITE.url),
-  alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: SITE.name, title: SITE.name, description: SITE.description, url: "/" },
+  applicationName: SITE.name,
+  authors: [{ name: SITE.guideAuthor }],
+  creator: SITE.guideAuthor,
+  category: "education",
+  keywords: ["Sharada script", "Śāradā", "शारदा लिपि", "Sharda script", "Kashmiri", "Kashmiri Pandit", "learn Sharada", "Sharada alphabet", "Sharada transliteration", "Sanskrit manuscripts"],
+  // Stop iOS from turning numerals and dates into phone links.
+  formatDetection: { telephone: false, date: false, address: false, email: false },
+  // Fallback for pages without their own tags (each page sets its own via pageMeta).
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_GB",
+    images: [{ url: ogImage("home"), width: 1200, height: 630, alt: SITE.name }],
+  },
+  twitter: { card: "summary_large_image" },
+  appleWebApp: { title: SITE.name, statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf6ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#16120e" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

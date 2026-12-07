@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LetterTile } from "@/components/LetterTile";
 import { PageHeader } from "@/components/PageHeader";
 import { type Varga, VARGA_LABELS, consonants, digits, marks, punctuation, vowelSigns, vowels } from "@/lib/sharada";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Letters",
-  description: "All Sharada letters: vowels, consonants, vowel signs, marks and numerals.",
-};
+  description: "Every letter of the Sharada script (𑆯𑆳𑆫𑆢𑆳) with its sound, Devanagari equivalent, traditional Kashmiri name and example words.",
+  path: "/letters/",
+  og: "letters",
+});
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
   return (
