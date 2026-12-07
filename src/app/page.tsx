@@ -34,6 +34,12 @@ const sections = [
     text: "Trace letters with your finger or a stylus, then write them from memory and check yourself.",
   },
   {
+    href: "/create/name/",
+    title: "Your name in Sharada",
+    glyph: "𑆤𑆳𑆩",
+    text: "Type your name and download it written in Sharada on birch bark, gold on black and other frames.",
+  },
+  {
     href: "/transliterate/",
     title: "Transliterate",
     glyph: "a → 𑆃",

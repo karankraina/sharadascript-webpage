@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { satisar } from "@/fonts";
 import { convertAll, detectScript, type Script } from "@/lib/transliterate";
@@ -156,7 +157,11 @@ export function Transliterator() {
       <p className="text-sm text-muted">
         Copied Sharada text is real Unicode, but other apps draw it in your device&apos;s font, which
         may show some letters incorrectly. Use <em>Save as image</em> to share text that looks right
-        everywhere.
+        everywhere, or{" "}
+        <Link href="/create/" className="text-accent underline">
+          put it on a frame
+        </Link>{" "}
+        (birch bark, gold on black and more) as an image or PDF.
       </p>
     </div>
   );

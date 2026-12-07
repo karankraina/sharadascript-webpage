@@ -14,6 +14,8 @@ letters, syllables and conjuncts, quizzes, a transliterator, and the script's hi
 | `/` | Introduction, section cards, Devanagari comparison |
 | `/lessons/` | Nine beginner lessons in the order of the hand-made guide: vowels, consonants, vowel signs, curled ā, special u/ū, conjuncts, irregular conjuncts, numerals, reading practice |
 | `/lessons/[slug]/` | One lesson: explanations, picture words, examples, and a self-check quiz at the end |
+| `/create/` | Image maker: any text (IAST, Devanagari or Sharada) on a frame (birch bark, gold on black, manuscript, saffron, indigo & gold, slate & chalk, plain paper), in square, portrait, story, wide or A4 sizes; download PNG or PDF, or share on phones |
+| `/create/name/` | The same for names: type a name in everyday English spelling (or Devanagari for an exact spelling), with a Devanagari check of how it was read |
 | `/write/` | Tracing practice: pick a letter, vowel form, conjunct or numeral |
 | `/write/[slug]/` | Drawing pad with the letter as a faint guide; trace with finger, stylus (pressure-sensitive) or mouse, using a broad reed nib held at 135° like a traditional qalam; hide the guide to write from memory; Check compares your ink with the letter's shape (nothing leaves the device) |
 | `/letters/` | Every character in the Unicode block, grouped (vowels, consonants by varga, matras, signs, numerals, punctuation) |
@@ -32,6 +34,9 @@ src/
   lib/transliterate.ts    IAST ↔ Sharada ↔ Devanagari (pure functions)
   lib/lessons.ts          lesson content (words stored as IAST/Devanagari, converted to Sharada at build)
   lib/traditions.ts       picture words, traditional Kashmiri letter names, tips (sources noted in the file)
+  lib/poster.ts           frames (drawn in code, seeded, no image files), text fitting, PNG/PDF export
+  lib/pdf.ts              tiny PDF writer: one page, one JPEG (no library)
+  lib/names.ts            English-spelled names -> Sharada (Hindi conventions: sh, ee, aa, long final a/i/u)
   lib/writing.ts          what can be traced on /write/, grouped like the lessons
   lib/site.ts             site name, nav, keyboard Play Store URL
   lib/__tests__/          Vitest unit tests (data completeness, transliteration, heading spellings)
@@ -79,6 +84,7 @@ npm run build && (cd out && python3 -m http.server 4173 &)
 mkdir -p .screenshots/m
 node scripts/mobile/check.mjs http://localhost:4173 .screenshots/m 360 $(cat scripts/mobile/pages.txt)
 node scripts/mobile/interact.mjs http://localhost:4173 .screenshots/m   # menu, quizzes, transliterator at 320px
+node scripts/mobile/create.mjs http://localhost:4173 .screenshots/create   # every frame, PNG + PDF downloads, phone layout
 node scripts/mobile/trace.mjs http://localhost:4173 .screenshots/m ka   # tracing pad with touch input: scribble scores low, trace scores high
 ```
 
