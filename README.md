@@ -4,7 +4,7 @@ A free, anonymous, stateless website for learning the **Sharada (𑆯𑆳𑆫�
 letters, syllables and conjuncts, quizzes, a transliterator, and the script's history.
 
 - **Next.js 16.5** (App Router, TypeScript, Tailwind CSS 4), exported as a **fully static site**
-- **No server, accounts, cookies, analytics, localStorage or third-party scripts.** Quiz scores live only in page memory.
+- **No server, accounts, cookies, ads or localStorage.** Quiz scores live only in page memory. The only script beyond the site's own is Vercel Web Analytics (cookieless, anonymous page-view counts; enable it under the project's Analytics tab in Vercel). It reports page URLs only, so never put user input in a URL.
 - All Sharada text uses the bundled **Satisar Sharada** font (SIL OFL 1.1), so it renders correctly regardless of the visitor's system font.
 
 ## Pages

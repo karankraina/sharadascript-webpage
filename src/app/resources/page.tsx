@@ -123,10 +123,10 @@ export default function ResourcesPage() {
 
         <Card title="Privacy">
           <p>
-            <strong className="text-foreground">This site collects nothing.</strong> There are no
-            accounts, cookies, analytics, ads or third-party scripts. Pages are plain files; quizzes
-            and the transliterator run entirely in your browser, and nothing is stored, not even your
-            quiz score. The keyboard app has no internet access. Read the full{" "}
+            <strong className="text-foreground">This site collects nothing personal.</strong> There are no
+            accounts, cookies or ads; page visits are counted anonymously with Vercel Web Analytics.
+            Quizzes, the transliterator and the image maker run entirely in your browser, and nothing
+            you type is stored or sent, not even your quiz score. The keyboard app has no internet access. Read the full{" "}
             <Link className="underline hover:text-foreground" href="/privacy/">
               privacy policy
             </Link>{" "}

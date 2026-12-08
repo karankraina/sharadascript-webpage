@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { ogImage } from "@/lib/og";
 import { geist, satisar } from "@/fonts";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

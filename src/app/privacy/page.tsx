@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Privacy policy",
-  description: "Privacy policy for the Learn Sharada website and the Sharada Keyboard app: no accounts, no cookies, no tracking, and nothing you type is collected.",
+  description: "Privacy policy for the Learn Sharada website and the Sharada Keyboard app: no accounts, no cookies, no ads, anonymous visit counts only, and nothing you type is collected.",
   path: "/privacy/",
   og: "privacy",
 });
@@ -24,7 +24,8 @@ export default function PrivacyPage() {
         </p>
         <p className="rounded-xl border-l-4 border-accent bg-accent-soft px-5 py-4">
           <strong>In short:</strong> we don&apos;t collect, store or share any personal information. There are no
-          accounts, no cookies, no analytics and no ads. Everything you type, draw or create stays on your device.
+          accounts, no cookies and no ads. The website counts visits anonymously so we know which pages are useful.
+          Everything you type, draw or create stays on your device.
         </p>
 
         <h2>The website</h2>
@@ -32,7 +33,7 @@ export default function PrivacyPage() {
         <ul>
           <li>No accounts or sign-up.</li>
           <li>No cookies, local storage or similar technology.</li>
-          <li>No analytics, tracking pixels, advertising or third-party scripts.</li>
+          <li>No advertising, tracking pixels, cross-site tracking or social media scripts.</li>
           <li>Fonts are served from this website itself; your browser doesn&apos;t contact Google or any other font service.</li>
         </ul>
         <h3>What happens to what you type, draw or create</h3>
@@ -40,6 +41,20 @@ export default function PrivacyPage() {
           The transliterator, quizzes, tracing pad, image maker and name cards run entirely in your browser. Text you
           type, drawings you make and images or PDFs you create are never sent to us or anyone else. Quiz scores
           exist only while the page is open and disappear when you leave.
+        </p>
+        <h3>Anonymous visit statistics</h3>
+        <p>
+          The website uses Vercel Web Analytics, provided by our host, Vercel, to count page views. For each page you
+          open it records the page address, the referring website, and your browser, operating system, device type
+          and country, derived from your IP address. It uses no cookies and stores nothing on your device. Visitors
+          are counted with a short-lived anonymous hash that is discarded within 24 hours, so it can&apos;t identify
+          you or follow you across days or across other websites. The address of a page never contains what you
+          type, draw or create, so that is never included. We see only totals, such as the number of visits to each
+          page, and use them only to decide what to improve. See{" "}
+          <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener noreferrer">
+            Vercel&apos;s analytics privacy notes
+          </a>
+          .
         </p>
         <h3>Server logs</h3>
         <p>

@@ -9,7 +9,8 @@ const page = await browser.newPage();
 await page.setViewport({ width: +width, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+// Vercel Analytics' script only exists on Vercel (/_vercel/insights/...), so it 404s on a local server.
+page.on("console", (m) => m.type() === "error" && !m.location()?.url?.includes("/_vercel/") && errors.push(m.text()));
 for (const p of paths) {
   errors.length = 0;
   await page.goto(`${base}/${p === "home" ? "" : p}`, { waitUntil: "networkidle0" });
