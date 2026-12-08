@@ -12,6 +12,7 @@ export function pageMeta({
   path,
   og,
   absoluteTitle = false,
+  keywords,
 }: {
   title: string;
   description: string;
@@ -21,11 +22,14 @@ export function pageMeta({
   og: string;
   /** Use the title as is, without " · Learn Sharada". */
   absoluteTitle?: boolean;
+  /** Extra keywords for this page, added to the site-wide list. */
+  keywords?: string[];
 }): Metadata {
   const full = absoluteTitle ? title : `${title} · ${SITE.name}`;
   const image = { url: ogImage(og), width: 1200, height: 630, alt: full };
   return {
     title: absoluteTitle ? { absolute: title } : title,
+    ...(keywords && { keywords: [...keywords, ...SITE.keywords] }),
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -37,7 +41,7 @@ export function pageMeta({
       description,
       images: [image],
     },
-    twitter: { card: "summary_large_image", title: full, description, images: [image] },
+    twitter: { card: "summary_large_image", creator: SITE.twitterHandle, title: full, description, images: [image] },
   };
 }
 
@@ -66,6 +70,13 @@ export const websiteLd = () => ({
   description: SITE.description,
   inLanguage: "en",
   isAccessibleForFree: true,
+  keywords: SITE.keywords.join(", "),
+  about: [
+    { "@type": "Thing", name: "Sharada script", sameAs: "https://en.wikipedia.org/wiki/Sharada_script" },
+    { "@type": "Thing", name: "Kashmiri Pandits", sameAs: "https://en.wikipedia.org/wiki/Kashmiri_Pandits" },
+    { "@type": "Language", name: "Kashmiri", sameAs: "https://en.wikipedia.org/wiki/Kashmiri_language" },
+  ],
+  author: { "@type": "Person", name: SITE.guideAuthor, url: SITE.twitterUrl, sameAs: [SITE.twitterUrl] },
 });
 
 export const educationalOrgLd = () => ({

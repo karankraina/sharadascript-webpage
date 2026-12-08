@@ -107,7 +107,11 @@ export default function ResourcesPage() {
           <ul className="list-inside list-disc space-y-1">
             <li>
               Lessons, picture words and lesson order follow the hand-made Sharada beginner&apos;s guide by{" "}
-              <strong className="text-foreground">{SITE.guideAuthor}</strong>.
+              <strong className="text-foreground">{SITE.guideAuthor}</strong> (
+              <a href={SITE.twitterUrl} target="_blank" rel="noopener me" className="underline hover:text-foreground">
+                {SITE.twitterHandle}
+              </a>
+              ), who also made this site and the keyboard.
             </li>
             <li>
               Traditional Kashmiri letter names and teaching notes: G. A. Grierson, &ldquo;On the Śāradā

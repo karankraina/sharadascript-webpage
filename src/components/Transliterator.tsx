@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { satisar } from "@/fonts";
+import { canvasFonts, loadCanvasFonts } from "@/lib/canvasFonts";
 import { convertAll, detectScript, type Script } from "@/lib/transliterate";
 
 const DIACRITICS = ["ā", "ī", "ū", "ṛ", "ṝ", "ḷ", "ṅ", "ñ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ṃ", "ḥ"];
@@ -40,9 +40,9 @@ function CopyButton({ text }: { text: string }) {
 
 /** Renders Sharada text to a PNG with the Satisar font, so it looks right anywhere it's shared. */
 async function downloadImage(text: string, dark: boolean) {
-  const family = satisar.style.fontFamily;
+  const family = canvasFonts().sharadaFont;
   const size = 96;
-  await document.fonts.load(`${size}px ${family}`, text);
+  await loadCanvasFonts();
   const lines = text.split("\n");
   const measure = document.createElement("canvas").getContext("2d")!;
   measure.font = `${size}px ${family}`;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -14,6 +15,12 @@ export function SiteFooter() {
           <Link href="/resources/" className="underline hover:text-foreground">
             Credits &amp; downloads
           </Link>
+        </p>
+        <p>
+          Made by {SITE.guideAuthor}.{" "}
+          <a href={SITE.twitterUrl} target="_blank" rel="noopener me" className="underline hover:text-foreground">
+            Follow {SITE.twitterHandle} on X
+          </a>
         </p>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1 pt-1">
           <Link href="/privacy/" className="underline hover:text-foreground">

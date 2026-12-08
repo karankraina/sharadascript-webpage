@@ -3,8 +3,17 @@ export const SITE = {
   /** Public address of the site (canonical links, sitemap, social previews). */
   url: "https://shardascript.com",
   nativeName: "𑆯𑆳𑆫𑆢𑆳",
+  /** Site-wide search keywords (search engines mostly ignore these; content and titles matter more). */
+  keywords: [
+    "Sharada script", "Sharda script", "Sharda lipi", "Sharada lipi", "Śāradā", "शारदा लिपि", "𑆯𑆳𑆫𑆢𑆳",
+    "learn Sharada", "learn Sharda script", "Sharada alphabet", "Sharada letters", "Sharada font", "Sharada keyboard",
+    "Kashmiri script", "script of Kashmir", "Kashmiri language", "Koshur",
+    "Kashmiri Pandit", "Kashmiri Pandits", "Kashmiri Pandit heritage", "Kashmiri Pandit culture",
+    "Kashmiri Pandit exodus", "Kashmiri Pandit exodus 1990", "Kashmiri Hindu", "Kashmiri Pandit diaspora",
+    "Sharada Peeth", "Sanskrit manuscripts", "birch bark manuscripts", "Sharada transliteration", "Brahmi scripts",
+  ],
   description:
-    "Learn to read and write Sharada (𑆯𑆳𑆫𑆢𑆳, शारदा), the historic script of Kashmir: free lessons, every letter, tracing practice, a transliterator and your name in Sharada.",
+    "Learn Sharada (शारदा), the script of Kashmir and heritage of the Kashmiri Pandits: free lessons, every letter, tracing practice and your name in Sharada.",
   /** Play Store page for the keyboard. */
   keyboardUrl: "https://play.google.com/store/apps/details?id=com.karanraina.shardakeyboard",
   /** The beginner's guide as a PDF. */
@@ -18,6 +27,9 @@ export const SITE = {
   policyDate: "7 December 2026",
   /** Author of the hand-made beginner's guide the lessons follow. */
   guideAuthor: "Karan Raina",
+  /** Karan Raina on X (Twitter). */
+  twitterUrl: "https://x.com/karankraina",
+  twitterHandle: "@karankraina",
 };
 
 export const NAV = [

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.guideAuthor }],
   creator: SITE.guideAuthor,
   category: "education",
-  keywords: ["Sharada script", "Śāradā", "शारदा लिपि", "Sharda script", "Kashmiri", "Kashmiri Pandit", "learn Sharada", "Sharada alphabet", "Sharada transliteration", "Sanskrit manuscripts"],
+  keywords: SITE.keywords,
   // Stop iOS from turning numerals and dates into phone links.
   formatDetection: { telephone: false, date: false, address: false, email: false },
   // Fallback for pages without their own tags (each page sets its own via pageMeta).
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     images: [{ url: ogImage("home"), width: 1200, height: 630, alt: SITE.name }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", creator: SITE.twitterHandle },
   appleWebApp: { title: SITE.name, statusBarStyle: "default" },
 };
 

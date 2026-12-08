@@ -1,10 +1,13 @@
-import { pageMeta } from "@/lib/seo";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "History",
-  description: "History of the Sharada script: its origins in Brahmi, a thousand years as the script of Kashmir, the Kashmiri Pandit tradition, decline and revival.",
+  title: "History of Sharada: Kashmir and the Kashmiri Pandits",
+  description:
+    "How Sharada became the script of Kashmir, how Kashmiri Pandits kept it alive, how the 1990 Kashmiri Pandit exodus scattered its last readers, and its revival today.",
+  keywords: ["history of Sharada script", "Kashmiri Pandit exodus", "exodus of Kashmiri Pandits 1990", "19 January 1990", "Kashmiri Pandit history", "Sharada Peeth", "Bakhshali manuscript"],
   path: "/history/",
   og: "history",
 });
@@ -41,15 +44,55 @@ const timeline = [
     text: "Devanagari and the Perso-Arabic script took over for Sanskrit and Kashmiri. By the late 20th century only a small number of priests and scholars could still read Sharada, mostly for horoscopes and ritual texts.",
   },
   {
+    when: "1990",
+    title: "The Kashmiri Pandit exodus",
+    text: "In early 1990, amid an armed insurgency and targeted killings and threats, the great majority of Kashmiri Pandits fled the Kashmir Valley. The community observes 19 January as the day of the exodus. Families resettled in Jammu, Delhi and across India and the world, and few have been able to return. The last places where Sharada was still read (family priests, temples, household horoscopes and prayer books) were scattered, and many manuscripts were left behind or lost.",
+  },
+  {
     when: "2012",
     title: "Encoded in Unicode",
     text: "Sharada was added to Unicode 6.1 (block U+11180–U+111DF), so it can be typed, searched and shared digitally. Fonts, keyboards and learning resources like this one followed.",
   },
+  {
+    when: "Today",
+    title: "Revival in the diaspora",
+    text: "Kashmiri Pandits around the world, many of them born after the exodus, are learning Sharada again through community classes, books, fonts and online resources, as a way to stay connected to the culture of Kashmir.",
+  },
 ];
+
+const faq = [
+  {
+    q: "What is the Sharada script?",
+    a: "Sharada (शारदा, śāradā) is a Brahmi-derived script that was the main script of Kashmir for about a thousand years, used for Sanskrit and Kashmiri. It is named after the goddess Sharada, a form of Saraswati.",
+  },
+  {
+    q: "Is it spelled Sharada or Sharda?",
+    a: "Both refer to the same script. “Sharada” follows the Sanskrit name (śāradā); “Sharda” follows the everyday Kashmiri and Hindi pronunciation.",
+  },
+  {
+    q: "Who uses the Sharada script?",
+    a: "Kashmiri Pandits, the Hindu community of Kashmir, preserved Sharada for religious and ritual use, especially horoscopes and prayer books, long after it fell out of general use. Today it is used by scholars, priests and a growing number of learners in the Kashmiri Pandit community.",
+  },
+  {
+    q: "How did the Kashmiri Pandit exodus affect Sharada?",
+    a: "The 1990 exodus forced most Kashmiri Pandits out of the Kashmir Valley. The family priests, temples and households that still used Sharada were scattered, so the script came close to disappearing. Revival efforts since then, helped by Unicode and digital tools, have made it learnable again from anywhere.",
+  },
+  {
+    q: "Is Sharada hard to learn if I know Devanagari?",
+    a: "No. Sharada works the same way as Devanagari, with the same letter order, vowel signs and conjuncts, so readers of Hindi or Sanskrit mostly need to learn new shapes. The nine short lessons on this site cover everything you need to start reading.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 export default function HistoryPage() {
   return (
     <article className="space-y-12">
+      <JsonLd data={[breadcrumbs([["History", "/history/"]]), faqLd]} />
       <PageHeader title="History" native="𑆅𑆠𑆴𑆲𑆳𑆱">
         Sharada (<span className="sharada text-foreground">𑆯𑆳𑆫𑆢𑆳</span>, śāradā) is named after the goddess
         Sharada, a form of Saraswati, goddess of learning. It was the main script of Kashmir for
@@ -85,6 +128,29 @@ export default function HistoryPage() {
         </div>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-2xl font-semibold">Sharada and the Kashmiri Pandits</h2>
+        <p className="max-w-3xl text-muted">
+          For the Kashmiri Pandit community, Sharada is more than an old alphabet. It is the script of
+          their family horoscopes, wedding and ritual texts, and the manuscripts of Kashmir Shaivism and
+          Sanskrit learning that their ancestors wrote. After the 1990 exodus, many families carried
+          these papers with them while losing the knowledge to read them. Learning Sharada lets a new
+          generation read what their grandparents wrote.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
+        <div className="space-y-2">
+          {faq.map((f) => (
+            <details key={f.q} className="rounded-xl border border-border bg-card p-4">
+              <summary className="cursor-pointer font-medium">{f.q}</summary>
+              <p className="mt-2 max-w-3xl text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="rounded-2xl border border-border bg-card p-6">
         <h2 className="text-xl font-semibold">Further reading</h2>
         <ul className="mt-3 list-inside list-disc space-y-1 text-muted">
@@ -110,6 +176,11 @@ export default function HistoryPage() {
           <li>
             <a className="underline hover:text-foreground" href="https://en.wikipedia.org/wiki/Sharada_script" rel="noopener noreferrer">
               Wikipedia: Sharada script
+            </a>
+          </li>
+          <li>
+            <a className="underline hover:text-foreground" href="https://en.wikipedia.org/wiki/Exodus_of_Kashmiri_Hindus" rel="noopener noreferrer">
+              Wikipedia: Exodus of Kashmiri Hindus (1990)
             </a>
           </li>
         </ul>

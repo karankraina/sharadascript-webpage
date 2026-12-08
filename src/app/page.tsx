@@ -69,8 +69,9 @@ export default function Home() {
         </p>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Learn the Sharada script</h1>
         <p className="mx-auto max-w-2xl text-lg text-muted">
-          For centuries Kashmir wrote its Sanskrit and Kashmiri in Sharada. Today only a handful of
-          people can read it. Learn the letters here: free, with no sign-up and no tracking.
+          For centuries Kashmir wrote its Sanskrit and Kashmiri in Sharada, and Kashmiri Pandit families
+          kept it alive in their horoscopes and prayer books long after. Today only a handful of people
+          can read it. Learn the letters here: free, with no sign-up and no tracking.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link

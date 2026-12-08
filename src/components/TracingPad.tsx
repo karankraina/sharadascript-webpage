@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { satisar } from "@/fonts";
+import { canvasFonts, loadCanvasFonts } from "@/lib/canvasFonts";
 
 /** A point in pad coordinates (0..1 on both axes), with pen pressure. */
 interface Pt {
@@ -23,12 +23,12 @@ function cssVar(name: string) {
 function drawGlyph(ctx: CanvasRenderingContext2D, glyph: string, size: number) {
   // Measure once at a reference size, then scale so the ink (not the font box) fills the pad.
   const ref = 100;
-  ctx.font = `${ref}px ${satisar.style.fontFamily}`;
+  ctx.font = `${ref}px ${canvasFonts().sharadaFont}`;
   const r = ctx.measureText(glyph);
   const inkW = r.actualBoundingBoxLeft + r.actualBoundingBoxRight || ref;
   const inkH = r.actualBoundingBoxAscent + r.actualBoundingBoxDescent || ref;
   const fontSize = (ref * size * FILL) / Math.max(inkW, inkH);
-  ctx.font = `${fontSize}px ${satisar.style.fontFamily}`;
+  ctx.font = `${fontSize}px ${canvasFonts().sharadaFont}`;
   const m = ctx.measureText(glyph);
   const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
   const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
@@ -171,7 +171,7 @@ export function TracingPad({ glyph, label }: { glyph: string; label: string }) {
   const strokes = useRef<Stroke[]>([]);
   const drawing = useRef<{ id: number; stroke: Stroke } | null>(null);
   const [size, setSize] = useState(0);
-  const [fontReady, setFontReady] = useState(false);
+  const [fontReady, setFontReady] = useState(0) // 0 = waiting, 1 = draw, 2 = font arrived late: redraw;
   const [showGuide, setShowGuide] = useState(true);
   const [strokeCount, setStrokeCount] = useState(0);
   const [result, setResult] = useState<ReturnType<typeof score> | null>(null);
@@ -186,9 +186,14 @@ export function TracingPad({ glyph, label }: { glyph: string; label: string }) {
 
   useEffect(() => {
     let alive = true;
-    document.fonts.load(`64px ${satisar.style.fontFamily}`, glyph).then(() => alive && setFontReady(true));
+    const timer = setTimeout(() => alive && setFontReady((r) => r || 1), 4000); // draw with a fallback rather than nothing
+    loadCanvasFonts().then(() => {
+      clearTimeout(timer);
+      if (alive) setFontReady((r) => (r ? 2 : 1));
+    });
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, [glyph]);
 

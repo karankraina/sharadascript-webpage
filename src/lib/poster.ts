@@ -360,20 +360,34 @@ function fit(ctx: CanvasRenderingContext2D, text: string, family: string, boxW: 
   return best;
 }
 
-/** Background cache: frames are deterministic, so repaint only when frame or size changes. */
+/**
+ * Background cache: frames are deterministic, so repaint only when frame or size changes.
+ * Bounded by pixels, not entries: iOS Safari caps total canvas memory, and once it is exceeded
+ * new canvases silently stay blank. Evicted canvases are shrunk to 0×0 so their memory is freed.
+ */
 const bgCache = new Map<string, HTMLCanvasElement>();
+const BG_BUDGET = 4_000_000; // pixels kept besides the one in use (~16 MB)
 
 function background(frame: Frame, w: number, h: number): HTMLCanvasElement {
   const key = `${frame.id}:${w}x${h}`;
   let c = bgCache.get(key);
-  if (!c) {
+  if (c) {
+    bgCache.delete(key); // re-insert as most recently used
+  } else {
     c = document.createElement("canvas");
     c.width = w;
     c.height = h;
     frame.paint(c.getContext("2d")!, w, h, seeded(20251207));
-    if (bgCache.size > 12) bgCache.delete(bgCache.keys().next().value!);
-    bgCache.set(key, c);
   }
+  let total = 0;
+  for (const [k, old] of [...bgCache].reverse()) {
+    total += old.width * old.height;
+    if (total > BG_BUDGET) {
+      old.width = old.height = 0;
+      bgCache.delete(k);
+    }
+  }
+  bgCache.set(key, c);
   return c;
 }
 

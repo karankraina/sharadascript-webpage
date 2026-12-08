@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { geist, satisar } from "@/fonts";
+import { canvasFonts, loadCanvasFonts } from "@/lib/canvasFonts";
 import { nameToSharada } from "@/lib/names";
 import { FRAMES, SIZES, exportPoster, renderPoster, type Frame } from "@/lib/poster";
 import { SITE } from "@/lib/site";
@@ -15,24 +15,31 @@ const SAMPLES: Record<Mode, string[]> = {
 };
 
 const host = new URL(SITE.url).host;
-const fonts = () => ({ sharadaFont: satisar.style.fontFamily, uiFont: geist.style.fontFamily });
+const fonts = canvasFonts;
 
-function useFontsReady(sample: string) {
-  const [ready, setReady] = useState(false);
+/**
+ * Number that changes whenever drawing should (re)happen: 0 = not yet, 1 = font loaded or gave up
+ * waiting (draw with a fallback rather than show nothing), 2 = font arrived late, redraw.
+ */
+function useFontsReady() {
+  const [ready, setReady] = useState(0);
   useEffect(() => {
     let alive = true;
-    const { sharadaFont, uiFont } = fonts();
-    Promise.all([document.fonts.load(`64px ${sharadaFont}`, sample || "𑆯"), document.fonts.load(`500 40px ${uiFont}`)]).then(
-      () => alive && setReady(true),
-    );
+    const timer = setTimeout(() => alive && setReady((r) => r || 1), 4000);
+    loadCanvasFonts().then((ok) => {
+      if (!alive) return;
+      clearTimeout(timer);
+      setReady((r) => (ok && r ? 2 : 1));
+    });
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
-  }, [sample]);
+  }, []);
   return ready;
 }
 
-function FrameThumb({ frame, text, selected, onSelect, ready }: { frame: Frame; text: string; selected: boolean; onSelect: () => void; ready: boolean }) {
+function FrameThumb({ frame, text, selected, onSelect, ready }: { frame: Frame; text: string; selected: boolean; onSelect: () => void; ready: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (ready && ref.current) renderPoster(ref.current, { ...fonts(), sharada: text, frame, w: 240, h: 240 });
@@ -90,7 +97,7 @@ export function PosterMaker({ mode }: { mode: Mode }) {
     romanForFile = all.iast;
   }
 
-  const ready = useFontsReady(sharada);
+  const ready = useFontsReady();
   const frame = FRAMES.find((f) => f.id === frameId)!;
   const size = SIZES.find((s) => s.id === sizeId)!;
 
