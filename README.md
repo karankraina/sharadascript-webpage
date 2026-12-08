@@ -54,7 +54,7 @@ public/downloads/         font + licence offered for download
 - Picture words, Kashmiri names, tips: `src/lib/traditions.ts`
 - History text: `src/app/history/page.tsx`
 - The site address (`SITE.url`, used for canonical links, `sitemap.xml` and `robots.txt`) is `https://shardascript.com`. Change it there if the domain changes.
-- Downloads in `public/downloads/`: the beginner's guide PDF and the keyboard APK. After a new keyboard release, copy the new APK there and update `apkUrl`, `apkVersion` and `apkSize` in `src/lib/site.ts`. The Grierson article is linked on JSTOR, not hosted: the scan carries JSTOR's terms of use.
+- Downloads in `public/downloads/`: the beginner's guide PDF and the font. The keyboard is offered only through Google Play (`SITE.keyboardUrl`). The Grierson article is linked on JSTOR, not hosted: the scan carries JSTOR's terms of use.
 - Once the keyboard is on Play, set the store link in `SITE.keyboardUrl` (`src/lib/site.ts`).
 
 ## Development

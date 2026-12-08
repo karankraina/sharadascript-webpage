@@ -1,5 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { PlayButton } from "@/components/PlayButton";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
@@ -28,6 +30,20 @@ export default function ResourcesPage() {
         Tools for writing Sharada, and how this site works.
       </PageHeader>
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "MobileApplication",
+          name: "Sharada Keyboard",
+          operatingSystem: "Android 8.0 or later",
+          applicationCategory: "UtilitiesApplication",
+          description: "A free Android keyboard for the Sharada script of Kashmir, drawn in the Satisar Sharada font. No internet access, no permissions.",
+          url: SITE.keyboardUrl,
+          downloadUrl: SITE.keyboardUrl,
+          author: { "@type": "Person", name: SITE.guideAuthor },
+          offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+        }}
+      />
       <div className="grid gap-6 md:grid-cols-2">
         <Card title="Sharada Keyboard for Android">
           <p>
@@ -35,29 +51,13 @@ export default function ResourcesPage() {
             consonant, and keys are drawn in the Satisar font so every letter looks right.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a className={button} href={SITE.apkUrl} download>
-              Download APK
-            </a>
-            <span className="text-sm">
-              Version {SITE.apkVersion} · {SITE.apkSize} · Android 8 or newer
-            </span>
+            <PlayButton />
+            <span className="text-sm">Free · Android 8 or newer · automatic updates</span>
           </div>
-          {SITE.keyboardUrl ? (
-            <a className="inline-block font-medium text-accent underline" href={SITE.keyboardUrl} rel="noopener noreferrer">
-              Get it on Google Play
-            </a>
-          ) : (
-            <p className="font-medium text-foreground">Coming soon to Google Play.</p>
-          )}
-          <details className="rounded-lg border border-border px-4 py-2">
-            <summary className="cursor-pointer py-1 font-medium text-foreground">How to install the APK</summary>
-            <ol className="mt-2 list-inside list-decimal space-y-1 pb-1 text-sm">
-              <li>Open the downloaded file on your phone. If asked, allow your browser to install apps.</li>
-              <li>Open <strong>Sharada Keyboard</strong> and tap <strong>Enable</strong>, then <strong>Select</strong>.</li>
-              <li>Switch keyboards any time with the keyboard icon at the bottom of the screen.</li>
-              <li>When the Play Store version arrives, uninstall this one first, then install from Play to get automatic updates.</li>
-            </ol>
-          </details>
+          <p className="text-sm">
+            After installing, open <strong>Sharada Keyboard</strong> and tap <strong>Enable</strong>, then{" "}
+            <strong>Select</strong>. Switch keyboards any time with the keyboard icon at the bottom of the screen.
+          </p>
         </Card>
 
         <Card title="Beginner's guide (PDF)">

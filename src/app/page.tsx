@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PlayButton } from "@/components/PlayButton";
 import { JsonLd } from "@/components/JsonLd";
 import { educationalOrgLd, pageMeta, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -125,21 +126,12 @@ export default function Home() {
         <div>
           <h2 className="text-2xl font-semibold">Type Sharada on your phone</h2>
           <p className="mt-1 max-w-xl text-muted">
-            A free Android keyboard with the correct Sharada letter shapes. Download the APK now; it
-            will soon be on Google Play as well.
+            A free Android keyboard with the correct Sharada letter shapes. No internet access, no
+            permissions.
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-3">
-          <a
-            href={SITE.apkUrl}
-            download
-            className="rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90 dark:text-black"
-          >
-            Download APK
-          </a>
-          <Link href="/resources/" className="rounded-lg border border-border bg-card px-5 py-2.5 font-medium hover:border-accent">
-            How to install
-          </Link>
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <PlayButton />
         </div>
       </section>
     </div>

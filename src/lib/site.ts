@@ -5,12 +5,8 @@ export const SITE = {
   nativeName: "𑆯𑆳𑆫𑆢𑆳",
   description:
     "Learn to read and write Sharada (𑆯𑆳𑆫𑆢𑆳, शारदा), the historic script of Kashmir: free lessons, every letter, tracing practice, a transliterator and your name in Sharada.",
-  /** Play Store link for the keyboard; empty until published. */
-  keyboardUrl: "",
-  /** Direct APK download (sideload) until the Play listing is live. Update when you release a new version. */
-  apkUrl: "/downloads/sharada-keyboard-8.0.apk",
-  apkVersion: "8.0",
-  apkSize: "1.4 MB",
+  /** Play Store page for the keyboard. */
+  keyboardUrl: "https://play.google.com/store/apps/details?id=com.karanraina.shardakeyboard",
   /** The beginner's guide as a PDF. */
   guidePdf: "/downloads/sharada-beginners-guide-karan-raina.pdf",
   guideSize: "3.9 MB",

@@ -68,8 +68,8 @@ export default function TermsPage() {
 
         <h2>The app and downloads</h2>
         <p>
-          The app is available on Google Play and as a direct download (APK) from this website. Download it only from
-          these two places. When you get the app from Google Play, Google Play&apos;s terms also apply.
+          The app is available only on Google Play. Please don&apos;t install copies from other sources. Google
+          Play&apos;s terms also apply to the download.
         </p>
 
         <h2>No warranty</h2>
