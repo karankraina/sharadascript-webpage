@@ -5,5 +5,8 @@
   "description": "Phone/tablet layout checks for the static build (uses installed Chrome)",
   "dependencies": {
     "puppeteer-core": "^26.0.0"
+  },
+  "devDependencies": {
+    "mediabunny": "^1.66.7"
   }
 }
