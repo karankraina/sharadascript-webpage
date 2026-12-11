@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Terms of use",
-  description: "Terms of use for the Learn Sharada website, its downloads and the Sharada Keyboard app: free to use, provided as is, and the images you make are yours.",
+  description: "Terms of use for the Learn Sharada website, its downloads and the Sharada Keyboard and Learn Sharada apps: free to use, provided as is, and the images you make are yours.",
   path: "/terms/",
   og: "terms",
 });
@@ -20,13 +20,13 @@ export default function TermsPage() {
       <Prose>
         <p>
           These terms apply to the website <strong>{host}</strong>, the files offered for download on it, and the{" "}
-          <strong>Sharada Keyboard</strong> app for Android. By using them you agree to these terms. If you don&apos;t
+          Android apps <strong>Sharada Keyboard</strong> and <strong>Learn Sharada</strong> (&ldquo;the apps&rdquo;). By using them you agree to these terms. If you don&apos;t
           agree, please don&apos;t use them.
         </p>
 
         <h2>Free to use</h2>
         <p>
-          The website, its lessons and tools, and the app are free, for personal, educational and community use. There
+          The website, its lessons and tools, and the apps are free, for personal, educational and community use. There
           are no accounts and no payments.
         </p>
 
@@ -55,7 +55,7 @@ export default function TermsPage() {
         <h2>Use it kindly</h2>
         <p>
           Please don&apos;t try to disrupt the website, overload it, or copy it wholesale to present as your own. Please
-          don&apos;t redistribute modified versions of the app or its download under our name.
+          don&apos;t redistribute modified versions of the apps or their downloads under our name.
         </p>
 
         <h2>Accuracy</h2>
@@ -66,10 +66,11 @@ export default function TermsPage() {
           who reads Sharada. Corrections are very welcome.
         </p>
 
-        <h2>The app and downloads</h2>
+        <h2>The apps and downloads</h2>
         <p>
-          The app is available only on Google Play. Please don&apos;t install copies from other sources. Google
-          Play&apos;s terms also apply to the download.
+          The apps are available only on Google Play. Please don&apos;t install copies from other sources. Google
+          Play&apos;s terms also apply to the download. The Learn Sharada app shows this website, so these terms apply
+          to it in the same way.
         </p>
 
         <h2>No warranty</h2>
@@ -82,7 +83,7 @@ export default function TermsPage() {
         <h2>Changes</h2>
         <p>
           We may update these terms. The current version is always on this page, with its date. Continuing to use the
-          website or app after a change means you accept the new terms.
+          website or apps after a change means you accept the new terms.
         </p>
 
         <h2>Contact</h2>
@@ -92,7 +93,7 @@ export default function TermsPage() {
               Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
             </>
           ) : (
-            <>Use the developer email address shown on the app&apos;s Google Play listing.</>
+            <>Use the developer email address shown on either app&apos;s Google Play listing.</>
           )}{" "}
           See also the <Link href="/privacy/">privacy policy</Link>.
         </p>

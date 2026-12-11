@@ -24,7 +24,7 @@ export const SITE = {
   /** Contact for privacy and terms questions. Leave empty to point people to the Play listing's developer email. */
   contactEmail: "",
   /** Date the privacy policy and terms last changed. */
-  policyDate: "8 December 2026",
+  policyDate: "11 December 2026",
   /** Author of the hand-made beginner's guide the lessons follow. */
   guideAuthor: "Karan Raina",
   /** Karan Raina on X (Twitter). */

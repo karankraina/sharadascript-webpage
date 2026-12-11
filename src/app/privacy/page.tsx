@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Privacy policy",
-  description: "Privacy policy for the Learn Sharada website and the Sharada Keyboard app: no accounts, no cookies, no ads, anonymous visit counts only, and nothing you type is collected.",
+  description: "Privacy policy for the Learn Sharada website and the Sharada Keyboard and Learn Sharada apps: no accounts, no cookies, no ads, anonymous visit counts only, and nothing you type is collected.",
   path: "/privacy/",
   og: "privacy",
 });
@@ -19,8 +19,9 @@ export default function PrivacyPage() {
       <PageHeader title="Privacy policy">Last updated {SITE.policyDate}.</PageHeader>
       <Prose>
         <p>
-          This policy covers the website <strong>{host}</strong> (&ldquo;the website&rdquo;) and the{" "}
-          <strong>Sharada Keyboard</strong> app for Android (&ldquo;the app&rdquo;), both made by {SITE.guideAuthor}.
+          This policy covers the website <strong>{host}</strong> (&ldquo;the website&rdquo;) and two Android apps, the{" "}
+          <strong>Sharada Keyboard</strong> and <strong>Learn Sharada</strong> (&ldquo;the apps&rdquo;), all made by{" "}
+          {SITE.guideAuthor}.
         </p>
         <p className="rounded-xl border-l-4 border-accent bg-accent-soft px-5 py-4">
           <strong>In short:</strong> we don&apos;t collect, store or share any personal information. There are no
@@ -88,8 +89,42 @@ export default function PrivacyPage() {
             doesn&apos;t, and without internet access it couldn&apos;t send it anywhere.
           </li>
         </ul>
+
+        <h2>The Learn Sharada app</h2>
         <p>
-          If you install the app from Google Play, Google handles the download and may collect information under{" "}
+          The Learn Sharada app shows this website inside an app, and keeps it working when you are offline. It has no
+          accounts and no ads, and collects nothing beyond what the website does.
+        </p>
+        <ul>
+          <li>
+            <strong>Internet access, only for this website.</strong> The app loads pages from {host}. Links to other
+            websites, the Play Store or email open in their own apps, under their own privacy policies.
+          </li>
+          <li>
+            <strong>Pages are saved on your phone for offline use.</strong> The app keeps copies of the website&apos;s
+            pages, images and fonts in its private storage (up to about 80&nbsp;MB), so it works without internet. These
+            are copies of the public website only. Nothing you type, draw or create is saved, and the copies are never
+            sent anywhere or included in phone backups. To delete them, clear the app&apos;s storage in your
+            phone&apos;s settings, or uninstall the app.
+          </li>
+          <li>
+            <strong>Downloads and sharing happen only when you ask.</strong> Images, PDFs and the guide you download are
+            saved to your phone&apos;s Downloads folder. When you tap Share, the image goes only to the app you choose.
+          </li>
+          <li>
+            <strong>Visit counts.</strong> Pages opened in the app are counted anonymously by the website&apos;s visit
+            statistics, described above, exactly as in a browser. The app adds its name and version to the browser
+            identification it sends, so we can tell app visits from website visits.
+          </li>
+          <li>
+            <strong>Two permissions:</strong> internet access, and network state, to notice when you go offline or come
+            back online. No location, contacts, camera, microphone or storage permissions.
+          </li>
+        </ul>
+
+        <h2>Google Play</h2>
+        <p>
+          If you install either app from Google Play, Google handles the download and may collect information under{" "}
           <a href="https://policies.google.com/privacy" rel="noopener noreferrer">
             Google&apos;s privacy policy
           </a>
@@ -98,7 +133,7 @@ export default function PrivacyPage() {
 
         <h2>Children</h2>
         <p>
-          The website and the app are suitable for all ages and collect no personal information from anyone, including
+          The website and the apps are suitable for all ages and collect no personal information from anyone, including
           children.
         </p>
 
@@ -121,7 +156,7 @@ export default function PrivacyPage() {
               Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
             </>
           ) : (
-            <>Use the developer email address shown on the app&apos;s Google Play listing.</>
+            <>Use the developer email address shown on either app&apos;s Google Play listing.</>
           )}{" "}
           See also the <Link href="/terms/">terms of use</Link>.
         </p>
