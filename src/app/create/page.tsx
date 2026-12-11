@@ -20,6 +20,10 @@ export default function CreatePage() {
         <Link href="/create/name/" className="text-accent underline">
           Make a name card
         </Link>
+        , or a{" "}
+        <Link href="/greetings/" className="text-accent underline">
+          greeting card
+        </Link>
         .
       </PageHeader>
       <PosterMaker mode="text" />

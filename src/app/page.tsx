@@ -14,12 +14,21 @@ export const metadata = pageMeta({
   absoluteTitle: true,
 });
 
-const sections = [
+const sections: { href: string; title: string; glyph: string; text: string; wide?: boolean; badge?: string }[] = [
   {
     href: "/lessons/",
     title: "Lessons",
     glyph: "𑇑 𑇒 𑇓",
     text: "Nine short lessons that follow Karan Raina's hand-made beginner's guide, each ending with a quick self-check.",
+    wide: true,
+  },
+  {
+    href: "/greetings/",
+    title: "Greeting cards in Sharada",
+    glyph: "𑆯𑆶𑆨𑆳𑆯𑆪𑆳𑆂",
+    text: "Herath, Navreh, Vohrvodh, Gor Punim, weddings and more: pick a greeting, add your names, and share a card written in Sharada straight to WhatsApp.",
+    wide: true,
+    badge: "New",
   },
   {
     href: "/letters/",
@@ -94,10 +103,17 @@ export default function Home() {
           <Link
             key={s.href}
             href={s.href}
-            className="group rounded-2xl border border-border bg-card p-6 transition first:border-accent first:sm:col-span-2 hover:border-accent hover:shadow-sm"
+            className={`group rounded-2xl border bg-card p-6 transition hover:border-accent hover:shadow-sm ${s.wide ? "border-accent sm:col-span-2" : "border-border"}`}
           >
             <div className="sharada mb-3 text-4xl text-accent">{s.glyph}</div>
-            <h2 className="text-xl font-semibold group-hover:text-accent">{s.title}</h2>
+            <h2 className="flex flex-wrap items-center gap-2 text-xl font-semibold group-hover:text-accent">
+              {s.title}
+              {s.badge && (
+                <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white dark:text-black">
+                  {s.badge}
+                </span>
+              )}
+            </h2>
             <p className="mt-1 text-muted">{s.text}</p>
           </Link>
         ))}

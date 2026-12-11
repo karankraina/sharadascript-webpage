@@ -45,7 +45,7 @@ export function seeded(seed: number) {
   };
 }
 
-function speckle(ctx: CanvasRenderingContext2D, w: number, h: number, rand: () => number, n: number, light: string, dark: string, alpha: number) {
+export function speckle(ctx: CanvasRenderingContext2D, w: number, h: number, rand: () => number, n: number, light: string, dark: string, alpha: number) {
   const s = Math.max(1, Math.round(Math.min(w, h) / 540));
   for (let i = 0; i < n; i++) {
     ctx.globalAlpha = alpha * rand();
@@ -55,7 +55,7 @@ function speckle(ctx: CanvasRenderingContext2D, w: number, h: number, rand: () =
   ctx.globalAlpha = 1;
 }
 
-function vignette(ctx: CanvasRenderingContext2D, w: number, h: number, color: string, strength: number) {
+export function vignette(ctx: CanvasRenderingContext2D, w: number, h: number, color: string, strength: number) {
   const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6);
   g.addColorStop(0, "rgba(0,0,0,0)");
   g.addColorStop(1, color);
@@ -66,7 +66,7 @@ function vignette(ctx: CanvasRenderingContext2D, w: number, h: number, color: st
 }
 
 /** A soft, fading blot (stains, chalk dust), drawn as a stretched radial gradient. */
-function softBlob(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, angle: number, color: string, alpha: number) {
+export function softBlob(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, angle: number, color: string, alpha: number) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
@@ -88,7 +88,7 @@ function ruledBorder(ctx: CanvasRenderingContext2D, w: number, h: number, color:
   for (const d of [inset, inset + gap]) ctx.strokeRect(d, d, w - 2 * d, h - 2 * d);
 }
 
-function diamond(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+export function diamond(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x, y - r);
   ctx.lineTo(x + r, y);
@@ -98,7 +98,7 @@ function diamond(ctx: CanvasRenderingContext2D, x: number, y: number, r: number)
   ctx.fill();
 }
 
-const goldGradient = (ctx: CanvasRenderingContext2D, top: number, bottom: number) => {
+export const goldGradient = (ctx: CanvasRenderingContext2D, top: number, bottom: number) => {
   const g = ctx.createLinearGradient(0, top, 0, bottom);
   g.addColorStop(0, "#fbe9a6");
   g.addColorStop(0.45, "#d9a93f");
@@ -318,7 +318,7 @@ export interface PosterOptions {
 }
 
 /** Splits text into lines that fit `maxWidth` (explicit newlines kept; words never split). */
-function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+export function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const lines: string[] = [];
   for (const para of text.split("\n")) {
     const words = para.split(/\s+/).filter(Boolean);
@@ -340,10 +340,10 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return lines;
 }
 
-const LINE = 1.45; // line height relative to font size
+export const LINE = 1.45; // line height relative to font size
 
 /** Largest font size at which the text fits the box; returns the wrapped lines too. */
-function fit(ctx: CanvasRenderingContext2D, text: string, family: string, boxW: number, boxH: number, maxSize: number) {
+export function fit(ctx: CanvasRenderingContext2D, text: string, family: string, boxW: number, boxH: number, maxSize: number) {
   let lo = 12;
   let hi = maxSize;
   let best = { size: lo, lines: [text] };
@@ -368,7 +368,7 @@ function fit(ctx: CanvasRenderingContext2D, text: string, family: string, boxW: 
 const bgCache = new Map<string, HTMLCanvasElement>();
 const BG_BUDGET = 4_000_000; // pixels kept besides the one in use (~16 MB)
 
-function background(frame: Frame, w: number, h: number): HTMLCanvasElement {
+export function background(frame: Pick<Frame, "id" | "paint">, w: number, h: number): HTMLCanvasElement {
   const key = `${frame.id}:${w}x${h}`;
   let c = bgCache.get(key);
   if (c) {

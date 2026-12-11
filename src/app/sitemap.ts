@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { READY_OCCASIONS } from "@/lib/greetings/occasions";
 import { LESSONS } from "@/lib/lessons";
 import { LETTERS } from "@/lib/sharada";
 import { SITE } from "@/lib/site";
@@ -22,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LESSONS.map((l) => entry(`/lessons/${l.slug}/`, 0.8)),
     entry("/letters/", 0.8),
     entry("/create/name/", 0.8),
+    entry("/greetings/", 0.9),
+    ...READY_OCCASIONS.map((o) => entry(`/greetings/${o.slug}/`, 0.8)),
     entry("/create/", 0.7),
     entry("/transliterate/", 0.7),
     entry("/write/", 0.7),

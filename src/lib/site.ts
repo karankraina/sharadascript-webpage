@@ -42,6 +42,7 @@ export const NAV = [
   { href: "/write/", label: "Write" },
   { href: "/transliterate/", label: "Transliterate" },
   { href: "/create/", label: "Create" },
+  { href: "/greetings/", label: "Greetings" },
   { href: "/history/", label: "History" },
   { href: "/resources/", label: "Resources" },
 ];

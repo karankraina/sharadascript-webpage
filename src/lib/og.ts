@@ -3,9 +3,10 @@
  * scripts/mobile/og.ts with headless Chrome (Sharada needs real text shaping, which next/og lacks)
  * and committed to public/og/. Re-run that script after changing titles here.
  */
+import { READY_OCCASIONS } from "./greetings/occasions";
 import { LESSONS } from "./lessons";
 import { LETTERS, GROUP_LABELS, display } from "./sharada";
-import { iastToSharada } from "./transliterate";
+import { devanagariToSharada, iastToSharada } from "./transliterate";
 
 export interface OgCard {
   key: string;
@@ -37,6 +38,13 @@ export const OG_CARDS: OgCard[] = [
   { key: "transliterate", glyph: iastToSharada("lipyantaraṇa"), title: "Sharada transliterator", subtitle: "Type Roman or Devanagari and read it in Sharada." },
   { key: "create", glyph: iastToSharada("racanā"), title: "Make a Sharada image", subtitle: "Any text on birch bark, gold on black and more. Download PNG or PDF." },
   { key: "name", glyph: "𑆤𑆳𑆩", title: "Your name in Sharada", subtitle: "Type your name and download it written in Sharada." },
+  { key: "greetings", glyph: devanagariToSharada("शुभाशयाः"), title: "Greeting cards in Sharada", subtitle: "Herath, Navreh, Vohrvodh and more: cards in the script of Kashmir." },
+  ...READY_OCCASIONS.map((o) => ({
+    key: `greet-${o.slug}`,
+    glyph: o.glyph,
+    title: `${o.name} Mubarak in Sharada`,
+    subtitle: `Make a ${o.name}${o.aka ? ` (${o.aka})` : ""} greeting card in the script of Kashmiri Pandits.`,
+  })),
   { key: "history", glyph: "𑆅𑆠𑆴𑆲𑆳𑆱", title: "History of Sharada", subtitle: "The script of Kashmir and the Kashmiri Pandits: a thousand years, the 1990 exodus and its revival." },
   { key: "privacy", glyph: "𑆯", title: "Privacy policy", subtitle: "No accounts, no cookies, no ads. Nothing you type is collected." },
   { key: "terms", glyph: "𑆯", title: "Terms of use", subtitle: "Free to use. The images you make are yours." },
