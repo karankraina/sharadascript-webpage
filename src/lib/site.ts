@@ -16,6 +16,8 @@ export const SITE = {
     "Learn Sharada (शारदा), the script of Kashmir and heritage of the Kashmiri Pandits: free lessons, every letter, tracing practice and your name in Sharada.",
   /** Play Store page for the keyboard. */
   keyboardUrl: "https://play.google.com/store/apps/details?id=com.karanraina.shardakeyboard",
+  /** Play Store page for the Learn Sharada app (this website as an offline Android app). */
+  appUrl: "https://play.google.com/store/apps/details?id=com.karan.raina.sharda.sharda",
   /** The beginner's guide as a PDF. */
   guidePdf: "/downloads/sharada-beginners-guide-karan-raina.pdf",
   guideSize: "3.9 MB",

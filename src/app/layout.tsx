@@ -39,7 +39,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${satisar.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the inline script below may add data-in-app before React hydrates.
+    <html lang="en" className={`${geist.variable} ${satisar.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Inside the Learn Sharada app: hide "get the app" promos before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: `if(/LearnSharadaApp/.test(navigator.userAgent))document.documentElement.dataset.inApp=""` }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>

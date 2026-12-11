@@ -50,3 +50,8 @@ body {
 ::selection {
   background: var(--accent-soft);
 }
+
+/* Promos for the Learn Sharada app are pointless inside the app itself (see layout.tsx). */
+[data-in-app] .hide-in-app {
+  display: none !important;
+}

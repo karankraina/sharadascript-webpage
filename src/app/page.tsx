@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppPromo } from "@/components/AppPromo";
 import { PlayButton } from "@/components/PlayButton";
 import { JsonLd } from "@/components/JsonLd";
 import { educationalOrgLd, pageMeta, websiteLd } from "@/lib/seo";
@@ -85,6 +86,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <AppPromo />
 
       <section className="grid gap-4 sm:grid-cols-2">
         {sections.map((s) => (
